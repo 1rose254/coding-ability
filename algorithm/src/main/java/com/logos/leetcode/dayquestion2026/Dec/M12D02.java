@@ -31,7 +31,7 @@ public class M12D02 {
             }
 
             List<Integer>[] idxGroups = new ArrayList[n];
-            Arrays.setAll(idxGroups, _ -> new ArrayList<>());
+            Arrays.setAll(idxGroups, i -> new ArrayList<>());
             for (int i = 0; i < n; i++) {
                 int rt = find(i, fa);
                 idxGroups[rt].add(i);
