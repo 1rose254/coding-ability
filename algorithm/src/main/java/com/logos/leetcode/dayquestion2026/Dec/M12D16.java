@@ -1,0 +1,43 @@
+package com.logos.leetcode.dayquestion2026.Dec;
+
+public class M12D16 {
+
+    /**
+     * 3738. 替换至多一个元素后最长非递减子数组
+     * <a href="https://leetcode.cn/problems/longest-non-decreasing-subarray-after-replacing-at-most-one-element/description/"/>
+     */
+    
+    class Solution {
+        public int longestSubarray(int[] nums) {
+            int n = nums.length;
+            if (n == 1) {
+                return 1;
+            }
+            int[] suf = new int[n];
+            suf[n - 1] = 1;
+            int ans = 2;
+            for (int i = n - 2; i > 0; i--) {
+                if (nums[i] <= nums[i + 1]) {
+                    suf[i] = suf[i + 1] + 1;
+                    ans = Math.max(ans, suf[i] + 1);
+                } else {
+                    suf[i] = 1;
+                }
+            }
+            int pre = 1;
+            for (int i = 1; i < n - 1; i++) {
+                if (nums[i - 1] <= nums[i + 1]) {
+                    ans = Math.max(ans, pre + 1 + suf[i + 1]);
+                }
+                if (nums[i - 1] <= nums[i]) {
+                    pre++;
+                    ans = Math.max(ans, pre + 1);
+                } else {
+                    pre = 1;
+                }
+            }
+            return ans;
+        }
+    }
+
+}
